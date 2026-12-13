@@ -396,3 +396,20 @@ footer a:hover{color:var(--sand)}
   .cafe-bank span{width:100%}
   .copy{margin-left:0}
 }
+
+/* ---------- khung chat: nhấc lên trên thanh nút dưới đáy trên điện thoại ---------- */
+@media (max-width:900px){
+  #mltc-b{bottom:96px !important}
+  #mltc-w{bottom:164px !important;height:min(460px,calc(100vh - 200px)) !important}
+}
+
+/* ---------- các bản cập nhật ---------- */
+.vers{display:grid;gap:16px;max-width:820px}
+.ver{border:1px solid var(--line);border-radius:var(--r-md);padding:20px 24px;background:var(--f900)}
+.ver.moi{border-color:var(--sand-lo);background:var(--f850)}
+.ver header{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px}
+.ver header b{font-size:20px;font-weight:800;color:var(--cream)}
+.ver time{color:var(--muted);font-size:15px}
+.ver em{font-style:normal;font-size:13px;font-weight:800;background:var(--sand);color:var(--ink);border-radius:999px;padding:2px 10px}
+.ver ul{margin-top:10px;padding-left:20px;color:#c3d1c8;font-size:16px;display:grid;gap:4px}
+.sec-head a{color:var(--sand)}

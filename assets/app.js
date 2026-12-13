@@ -148,6 +148,22 @@
     });
   });
 
+  /* ---------- các bản cập nhật: lấy bản mới nhất từ GitHub ---------- */
+  const vers = document.getElementById('vers');
+  if (vers) {
+    const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+    fetch('https://raw.githubusercontent.com/filescualuu/mr-luu-tools/main/lich-su-phien-ban.json', {cache: 'no-cache'})
+      .then(r => r.ok ? r.json() : null)
+      .then(d => {
+        if (!d || !Array.isArray(d.ban) || !d.ban.length) return;
+        vers.innerHTML = d.ban.map((b, i) => {
+          const [y, m, dd] = String(b.date || '').split('-');
+          return `<article class="ver${i ? '' : ' moi'}"><header><b>Bản ${esc(b.version)}</b><time datetime="${esc(b.date)}">${esc(dd)}/${esc(m)}/${esc(y)}</time>${i ? '' : '<em>Mới nhất</em>'}</header><ul>${(b.items || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul></article>`;
+        }).join('');
+      })
+      .catch(() => {});
+  }
+
   /* ---------- video ---------- */
   const vid = $('#vid'), vplay = $('#vplay');
   if (vid && vplay) {

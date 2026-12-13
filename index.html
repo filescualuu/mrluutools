@@ -37,6 +37,7 @@
       <a href="#tinh-nang">Tính năng</a>
       <a href="#ai-can">Ai cần</a>
       <a href="#hoi-dap">Hỏi đáp</a>
+      <a href="#cap-nhat">Cập nhật</a>
       <a href="#ca-phe">Mời cà phê</a>
     </nav>
     <span class="free-pill"><i>0đ</i>Miễn phí</span>
@@ -205,6 +206,7 @@
         <ul class="ticks">
           <li><svg><use href="#i-check"/></svg><span><b>Hộp thư chung</b> gom tin nhắn và bình luận từ các kênh.</span></li>
           <li><svg><use href="#i-check"/></svg><span><b>AI trả lời đúng giọng shop</b>, dựa trên kiến thức anh chị dạy. Chỉ tự gửi khi chắc chắn.</span></li>
+          <li><svg><use href="#i-check"/></svg><span><b>Trực chat Zalo, Messenger, trang web</b>: lúc rảnh quét 1 phút một lần, có khách nhắn thì 10 giây một lần. Có chatbot gắn vào web của anh chị.</span></li>
           <li><svg><use href="#i-check"/></svg><span><b>Câu khó báo về Telegram</b> để anh chị trả lời trên điện thoại.</span></li>
           <li><svg><use href="#i-check"/></svg><span><b>Phễu khách hàng</b>: số điện thoại, nhu cầu, giai đoạn, lịch hỏi lại, nút Nhắn Zalo.</span></li>
         </ul>
@@ -363,6 +365,21 @@
   </div>
 </section>
 
+<!-- ============ CẬP NHẬT ============ -->
+<section class="sec" id="cap-nhat">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Các bản cập nhật</h2>
+      <p>Phần mềm tự kiểm tra bản mới và chỉ tải phần đã đổi. Danh sách này lấy thẳng từ <a href="https://github.com/filescualuu/mr-luu-tools" target="_blank" rel="noopener">GitHub của Mr Lưu</a>.</p>
+    </div>
+    <div class="vers" id="vers">
+        <article class="ver moi"><header><b>Bản 1.1.1</b><time datetime="2026-12-13">13/12/2026</time><em>Mới nhất</em></header><ul><li>Trực chat: lúc rảnh quét tin khách 1 phút một lần, có khách nhắn thì 10 giây một lần, im 5 phút thì về lại 1 phút</li><li>Kênh mới Zalo trả lời khách, Messenger (thử nghiệm), chatbot gắn vào trang web của anh em</li><li>Hạn mức trả lời tin nhắn tách riêng, không ăn vào lượt đăng bài</li><li>Chủ shop tự gõ trong một hội thoại thì AI nhường 30 phút</li></ul></article>
+        <article class="ver"><header><b>Bản 1.1.0</b><time datetime="2026-12-13">13/12/2026</time></header><ul><li>Đăng YouTube bằng API chính thức của Google</li><li>Bảng Sẵn sàng hôm nay: kênh nào đăng được, khoá AI nào còn lượt</li><li>Hạn mức tiền AI: chạm mức thì tự quay về AI miễn phí</li><li>Dán một token Facebook là thêm mọi Trang</li><li>Hướng dẫn lấy khoá AI 3 bước có link, tự tải Chromium khi máy không có Chrome</li></ul></article>
+        <article class="ver"><header><b>Bản 1.0.0</b><time datetime="2026-12-05">05/12/2026</time></header><ul><li>Bản đầu tiên: video AI nhân vật, chép công thức viral, bộ não AI, khoá dùng 6 tháng</li></ul></article>
+    </div>
+  </div>
+</section>
+
 <!-- ============ FAQ ============ -->
 <section class="sec faq" id="hoi-dap">
   <div class="wrap">
@@ -427,6 +444,7 @@
       <a href="#mot-ngay">Một ngày</a>
       <a href="#tinh-nang">Tính năng</a>
       <a href="#tai-ve">Tải về</a>
+      <a href="#cap-nhat">Các bản cập nhật</a>
       <a href="#ca-phe">Mời cà phê</a>
       <a href="https://github.com/filescualuu/mr-luu-tools" target="_blank" rel="noopener">GitHub</a>
       <a href="#hoi-dap">Hỏi đáp</a>
@@ -441,5 +459,120 @@
 </div>
 
 <script src="assets/app.js"></script>
+<!-- Khung chat Mr Lưu Tools -->
+<script>window.MLT_CHAT={"title": "Hỏi về Mr Lưu Tools", "greeting": "Chào anh/chị, em là trợ lý của Mr Lưu Tools. Anh/chị hỏi gì về phần mềm cứ nhắn ạ.", "zalo": "https://zalo.me/g/n3yupvduyfz1tilamryn", "messenger": "", "phone": "", "color": "#1f7a4d", "zalo_label": "Vào nhóm Zalo hỏi đáp", "offline": "Lúc này chưa có người trực. Anh/chị vào nhóm Zalo Mr Lưu Tools để hỏi nhé, mọi người trả lời nhanh lắm.", "api": "", "kenh": 5, "cfg": "https://mrluutools.web.app/chat-config.json"};</script>
+<script>
+/* Khung chat Mr Lưu Tools cho trang web. Cấu hình ở window.MLT_CHAT {api, cfg, kenh, title, greeting, zalo, messenger, phone, color}.
+   cfg (tuỳ chọn): địa chỉ tệp JSON cố định {"api": "..."} để đổi địa chỉ máy chủ mà không phải chép lại mã nhúng.
+   Máy chủ không trả lời được thì khung vẫn hiện nút Zalo / Messenger / gọi điện. */
+(function () {
+  var C = window.MLT_CHAT || {};
+  if (window.__mltChat) return;
+  window.__mltChat = 1;
+  var api = (C.api || '').replace(/\/$/, ''), kenh = C.kenh, color = C.color || '#1f7a4d';
+  var KEY = 'mlt_chat_' + kenh;
+  var st = {};
+  try { st = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { st = {}; }
+  if (!st.sid) {
+    st.sid = 'w' + Math.random().toString(36).slice(2, 12) + Date.now().toString(36);
+    st.after = 0; st.log = [];
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+  save();
+  var online = !!api || !!C.cfg, timer = null, waitT = null;
+
+  var css = '#mltc-b{position:fixed;right:20px;bottom:20px;width:58px;height:58px;border-radius:50%;border:0;cursor:pointer;' +
+    'background:' + color + ';color:#fff;font-size:26px;box-shadow:0 8px 24px rgba(0,0,0,.25);z-index:2147483000}' +
+    '#mltc-w{position:fixed;right:20px;bottom:90px;width:min(360px,calc(100vw - 24px));height:min(520px,calc(100vh - 120px));' +
+    'background:#fff;color:#1b1b1b;border-radius:16px;box-shadow:0 16px 48px rgba(0,0,0,.28);display:none;flex-direction:column;' +
+    'overflow:hidden;z-index:2147483000;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}' +
+    '#mltc-w.on{display:flex}#mltc-h{background:' + color + ';color:#fff;padding:12px 14px;font-weight:700;display:flex;justify-content:space-between;align-items:center}' +
+    '#mltc-h button{background:none;border:0;color:#fff;font-size:20px;cursor:pointer}' +
+    '#mltc-l{flex:1;overflow:auto;padding:12px;background:#f5f6f4}.mltc-m{max-width:82%;margin:6px 0;padding:8px 12px;border-radius:14px;white-space:pre-wrap;word-wrap:break-word}' +
+    '.mltc-in{background:' + color + ';color:#fff;margin-left:auto;border-bottom-right-radius:4px}.mltc-out{background:#fff;border:1px solid #e3e5e0;border-bottom-left-radius:4px}' +
+    '.mltc-note{font-size:13px;color:#5b625c;text-align:center;margin:8px 0}#mltc-k{display:flex;gap:6px;flex-wrap:wrap;padding:8px 12px;border-top:1px solid #eee}' +
+    '#mltc-k a{flex:1;text-align:center;padding:7px 6px;border-radius:999px;border:1px solid #d8dbd5;color:#1b1b1b;text-decoration:none;font-size:13px;white-space:nowrap}' +
+    '#mltc-f{display:flex;gap:6px;padding:10px;border-top:1px solid #eee}#mltc-t{flex:1;border:1px solid #d8dbd5;border-radius:10px;padding:9px 10px;font:inherit;resize:none;height:42px}' +
+    '#mltc-s{border:0;border-radius:10px;background:' + color + ';color:#fff;padding:0 14px;font-weight:700;cursor:pointer}';
+  var sty = document.createElement('style'); sty.textContent = css; document.head.appendChild(sty);
+
+  function el(tag, attrs, text) { var e = document.createElement(tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (text) e.textContent = text; return e; }
+  var btn = el('button', {id: 'mltc-b', 'aria-label': 'Mở khung chat', type: 'button'}, '💬');
+  var win = el('div', {id: 'mltc-w', role: 'dialog', 'aria-label': C.title || 'Chat'});
+  var head = el('div', {id: 'mltc-h'}); head.appendChild(el('span', {}, C.title || 'Nhắn cho shop'));
+  var x = el('button', {'aria-label': 'Đóng', type: 'button'}, '×'); head.appendChild(x);
+  var list = el('div', {id: 'mltc-l', 'aria-live': 'polite'});
+  var links = el('div', {id: 'mltc-k'});
+  if (C.zalo) links.appendChild(el('a', {href: C.zalo, target: '_blank', rel: 'noopener'}, C.zalo_label || 'Nhắn Zalo'));
+  if (C.messenger) links.appendChild(el('a', {href: C.messenger, target: '_blank', rel: 'noopener'}, 'Messenger'));
+  if (C.phone) links.appendChild(el('a', {href: 'tel:' + String(C.phone).replace(/[^\d+]/g, '')}, 'Gọi ' + C.phone));
+  var form = el('form', {id: 'mltc-f'});
+  var ta = el('textarea', {id: 'mltc-t', placeholder: 'Nhập tin nhắn…', maxlength: '1000', rows: '1', 'aria-label': 'Tin nhắn'});
+  var send = el('button', {id: 'mltc-s', type: 'submit'}, 'Gửi');
+  form.appendChild(ta); form.appendChild(send);
+  win.appendChild(head); win.appendChild(list); if (links.children.length) win.appendChild(links); win.appendChild(form);
+  document.body.appendChild(btn); document.body.appendChild(win);
+
+  function add(dir, text, keep) {
+    var m = el('div', {'class': 'mltc-m ' + (dir === 'in' ? 'mltc-in' : 'mltc-out')}, text);
+    list.appendChild(m); list.scrollTop = list.scrollHeight;
+    if (keep) { st.log.push([dir, text]); st.log = st.log.slice(-40); save(); }
+  }
+  function note(text) { var n = el('div', {'class': 'mltc-note'}, text); list.appendChild(n); list.scrollTop = list.scrollHeight; }
+  function offline() {
+    online = false; form.style.display = 'none';
+    note(C.offline || ('Lúc này chưa có người trực khung chat. Anh/chị nhắn qua ' + (links.children.length ? 'nút bên dưới' : 'kênh khác') + ' nhé.'));
+  }
+  add('out', C.greeting || 'Chào anh/chị, shop có thể giúp gì ạ?');
+  st.log.forEach(function (r) { add(r[0], r[1]); });
+
+  function poll() {
+    if (!online) return;
+    fetch(api + '/w/poll?kenh=' + kenh + '&sid=' + st.sid + '&after=' + (st.after || 0))
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        (d.msgs || []).forEach(function (m) {
+          st.after = Math.max(st.after || 0, m.id);
+          if (m.dir === 'out') { add('out', m.text, true); clearTimeout(waitT); }
+        });
+        save();
+      }).catch(function () {});
+  }
+  var ready = null;
+  function locate() {  // hỏi tệp cấu hình cố định xem máy chủ đang ở địa chỉ nào
+    if (!ready) ready = !C.cfg ? Promise.resolve() : fetch(C.cfg + (C.cfg.indexOf('?') < 0 ? '?' : '&') + 't=' + Date.now(), {cache: 'no-store'})
+      .then(function (r) { return r.json(); }).then(function (d) { if (d && typeof d.api === 'string') api = d.api.replace(/\/$/, ''); })
+      .catch(function () {});
+    return ready;
+  }
+  function open() {
+    win.classList.add('on'); ta.focus();
+    locate().then(function () {
+      if (!api) { if (form.style.display !== 'none') offline(); return; }
+      online = true;
+      fetch(api + '/w/ping').then(function (r) { if (!r.ok) throw 0; }).catch(offline);
+      poll(); clearInterval(timer); timer = setInterval(poll, 3000);
+    });
+  }
+  btn.onclick = function () { if (win.classList.contains('on')) { win.classList.remove('on'); clearInterval(timer); } else open(); };
+  x.onclick = function () { win.classList.remove('on'); clearInterval(timer); };
+  ta.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.requestSubmit ? form.requestSubmit() : form.onsubmit(e); } });
+  form.onsubmit = function (e) {
+    e.preventDefault();
+    var t = ta.value.trim(); if (!t || !online) return;
+    ta.value = ''; add('in', t, true); send.disabled = true;
+    fetch(api + '/w/chat', {method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({kenh: kenh, sid: st.sid, text: t})})
+      .then(function (r) { return r.json().then(function (d) { if (!r.ok) throw new Error(d.error || 'lỗi'); return d; }); })
+      .then(function (d) {
+        st.after = Math.max(st.after || 0, d.id || 0); save();
+        clearTimeout(waitT);
+        waitT = setTimeout(function () { note('Đã nhận tin, sẽ trả lời sớm. Cần gấp thì bấm nút bên dưới nhé.'); }, 25000);
+      })
+      .catch(function (err) { note(err && err.message && err.message !== 'Failed to fetch' ? err.message : 'Chưa gửi được.'); if (!err || err.message === 'Failed to fetch') offline(); })
+      .then(function () { send.disabled = false; });
+  };
+})();
+</script>
 </body>
 </html>
