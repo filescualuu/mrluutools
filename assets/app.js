@@ -138,6 +138,16 @@
     });
   });
 
+  /* ---------- chép số tài khoản ---------- */
+  document.querySelectorAll('.copy[data-copy]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(btn.dataset.copy); } catch (e) { return; }
+      const old = btn.textContent;
+      btn.textContent = 'Đã chép'; btn.classList.add('done');
+      setTimeout(() => { btn.textContent = old; btn.classList.remove('done'); }, 1800);
+    });
+  });
+
   /* ---------- video ---------- */
   const vid = $('#vid'), vplay = $('#vplay');
   if (vid && vplay) {
